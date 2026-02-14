@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Learning Tutor</title>
+
+  <!-- Chart.js for performance visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">🎓 E-Learning Tutor</div>
+      <nav class="side-nav">
+        <button class="tab-btn active" data-tab="lesson">Lesson</button>
+        <button class="tab-btn" data-tab="practice">Practice</button>
+        <button class="tab-btn" data-tab="path">Learning Path</button>
+        <button class="tab-btn" data-tab="rag">RAG Q&A</button>
+        <button class="tab-btn" data-tab="chat">Tutor Chat</button>
+        <button class="tab-btn" data-tab="performance">Performance</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Lesson -->
+      <section class="tab-content" id="lesson" style="display:block">
+        <h2>📘 Lesson Generator</h2>
+        <div class="controls">
+          <input id="lessonTopic" placeholder="Enter topic (e.g. Photosynthesis)" />
+          <select id="lessonGrade">
+            <option>Any</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+            <option>Grade 9</option><option>Grade 10</option><option>High School</option>
+          </select>
+          <button id="lessonBtn" class="primary">Generate Lesson</button>
+        </div>
+        <div id="lessonOutput" class="output-box"></div>
+      </section>
+
+      <!-- Practice -->
+      <section class="tab-content" id="practice">
+        <h2>🧮 Practice Problems</h2>
+        <div class="controls">
+          <input id="practiceTopic" placeholder="Topic (e.g. Linear Equations)" />
+          <select id="practiceDiff"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+          <label class="inline"><input type="checkbox" id="practiceAdapt" checked /> Include hints & scaffolding</label>
+          <button id="practiceBtn" class="primary">Generate Problems</button>
+        </div>
+
+        <div id="practiceOutput" class="output-box"></div>
+        <div class="actions-row">
+          <button id="checkAnswersBtn" class="secondary">Check My Answers</button>
+          <button id="savePracticeBtn" class="secondary">Save Attempts</button>
+        </div>
+      </section>
+
+      <!-- Learning Path -->
+      <section class="tab-content" id="path">
+        <h2>🗺 Learning Path</h2>
+        <div class="controls">
+          <input id="pathSubject" placeholder="Subject (e.g. Algebra)" />
+          <select id="pathLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+          <select id="pathSpeed"><option>Slow</option><option>Normal</option><option>Fast</option></select>
+          <input id="pathWeeks" type="number" min="2" max="12" value="6" />
+          <button id="pathBtn" class="primary">Generate Path</button>
+        </div>
+        <div id="pathOutput" class="output-box"></div>
+      </section>
+
+      <!-- RAG -->
+      <section class="tab-content" id="rag">
+        <h2>📖 RAG Q&A</h2>
+        <div class="controls">
+          <input id="ragQuestion" placeholder="Ask a question" />
+          <select id="ragGrade">
+            <option>Any</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+            <option>Grade 9</option><option>Grade 10</option>
+          </select>
+          <button id="ragBtn" class="primary">Search & Answer</button>
+        </div>
+        <div id="ragOutput" class="output-box"></div>
+      </section>
+
+      <!-- Chat -->
+      <section class="tab-content" id="chat">
+        <h2>💬 Tutor Chat</h2>
+        <div id="chatBox" class="chat-box"></div>
+        <div id="chatInputContainer" class="chat-input-row">
+          <textarea id="chatInput" placeholder="Ask the tutor... (Shift+Enter for newline)"></textarea>
+          <button id="chatSend" class="primary">Send</button>
+        </div>
+      </section>
+
+      <!-- Performance -->
+      <section class="tab-content" id="performance">
+        <h2>📊 Performance & Analytics</h2>
+        <div id="performanceOutput" class="output-box">
+          <canvas id="perfChart" height="140"></canvas>
+          <div id="perfList"></div>
+        </div>
+        <div class="actions-row">
+          <button id="refreshPerformanceBtn" class="primary">Refresh Performance</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- app (module) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

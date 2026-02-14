@@ -1,0 +1,32 @@
+[
+  {
+    "topic": "Introduction to Machine Learning",
+    "curriculum_tags": ["machine_learning", "ai", "basics"],
+    "text": "Machine Learning (ML) is a subset of AI where systems learn patterns from data without explicit programming. It includes supervised, unsupervised, and reinforcement learning."
+  },
+  {
+    "topic": "Supervised Learning",
+    "curriculum_tags": ["machine_learning", "supervised"],
+    "text": "Supervised learning uses labeled data to train models. Examples include classification (spam detection) and regression (predicting house prices)."
+  },
+  {
+    "topic": "Unsupervised Learning",
+    "curriculum_tags": ["machine_learning", "unsupervised"],
+    "text": "Unsupervised learning works on unlabeled data to find patterns or groupings. Common methods are clustering and dimensionality reduction."
+  },
+  {
+    "topic": "Reinforcement Learning",
+    "curriculum_tags": ["machine_learning", "reinforcement"],
+    "text": "Reinforcement Learning (RL) is learning by trial and error using rewards. Applications include game AI, robotics, and self-driving cars."
+  },
+  {
+    "topic": "Feature Engineering",
+    "curriculum_tags": ["machine_learning", "data_processing"],
+    "text": "Feature engineering involves selecting, modifying, or creating variables to improve model performance. Good features are critical for effective ML."
+  },
+  {
+    "topic": "Model Evaluation",
+    "curriculum_tags": ["machine_learning", "evaluation"],
+    "text": "Evaluating ML models uses metrics like accuracy, precision, recall, F1-score, and confusion matrix. Proper evaluation avoids overfitting or underfitting."
+  }
+]

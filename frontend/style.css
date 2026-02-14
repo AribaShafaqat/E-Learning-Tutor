@@ -1,0 +1,70 @@
+:root{
+  --bg:#f4f7f5;
+  --accent:#2e7d32;
+  --muted:#7a7a8c;
+  --card:#ffffff;
+  --primary:#1e88e5;
+  --glass: rgba(255,255,255,0.8);
+}
+
+*{box-sizing:border-box}
+body{font-family:Inter, "Segoe UI", Arial, sans-serif;background:var(--bg);margin:0;color:#222}
+.app-shell{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:220px;background:linear-gradient(180deg,#14213d,#0f1724);color:#fff;padding:18px;display:flex;flex-direction:column;gap:18px}
+.brand{font-weight:700;font-size:1.05rem}
+.side-nav{display:flex;flex-direction:column;gap:8px}
+.side-nav .tab-btn{background:transparent;border:none;color:#cbd5e1;padding:10px 12px;text-align:left;border-radius:8px;cursor:pointer}
+.side-nav .tab-btn.active, .side-nav .tab-btn:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sidebar-footer{margin-top:auto}
+.btn-logout{background:#ef4444;color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;  margin-left: 50px;}
+
+/* Main */
+.main-content{flex:1;padding:26px;max-width:1100px;margin:0 auto}
+
+/* Sections */
+h2{margin:0 0 10px 0;font-size:1.15rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.controls input, .controls select, .controls textarea{padding:10px;border-radius:8px;border:1px solid #d1d5db;background:#fff;min-width:200px}
+.controls input{flex:1}
+.controls select{min-width:160px}
+.controls .inline{display:flex;align-items:center;gap:8px;color:var(--muted)}
+
+/* Buttons */
+button.primary{background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+button.secondary{background:#fff;border:1px solid #ddd;padding:8px 12px;border-radius:8px;cursor:pointer}
+.actions-row{margin-top:12px;display:flex;gap:8px;align-items:center}
+
+/* Output */
+.output-box{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,12,12,0.06);max-height:520px;overflow:auto}
+.chat-box{height:380px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fbfdfb,#f6fcf6);border:1px solid #e6f0e6;overflow:auto}
+.chat-input-row{display:flex;gap:8px;margin-top:10px}
+#chatInput{flex:1;min-height:48px;padding:10px;border-radius:8px;border:1px solid #ddd}
+
+/* Chat bubbles */
+.msg-row{display:flex;gap:10px;align-items:flex-end}
+.msg-row.user{justify-content:flex-end}
+.msg-bubble{max-width:78%;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.msg-bubble.user{background:#d1e7ff;color:#02497a}
+.msg-bubble.bot{background:#f0f6f0;color:#0b3d08}
+.msg-meta{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* Practice card & MCQs */
+.practice-card{border-radius:10px;padding:12px;margin-bottom:14px;background:linear-gradient(180deg,#fdfefb,#f5fff5);border:1px solid #ecf6ec}
+.practice-card h4{margin:0 0 8px 0;color:var(--accent)}
+.mcq-option{display:block;padding:8px;border-radius:8px;margin:6px 0;border:1px solid #e3e6e8;background:#fff;cursor:pointer}
+.mcq-option input{margin-right:8px}
+.mcq-option.correct{background:#e6f4ea;border-color:#2e7d32}
+.mcq-option.wrong{background:#ffecec;border-color:#e53e3e}
+
+/* Performance */
+#perfList{margin-top:12px}
+.perf-row{padding:8px;border-radius:8px;border:1px solid #eef1ef;margin-bottom:8px;background:#fff;display:flex;justify-content:space-between;align-items:center}
+
+/* Responsiveness */
+@media (max-width:900px){
+  .sidebar{display:none}
+  .main-content{padding:16px}
+  .controls{flex-direction:column;align-items:stretch}
+}

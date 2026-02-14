@@ -1,0 +1,32 @@
+[
+  {
+    "topic": "Ecosystems and Habitats",
+    "grade": "7",
+    "curriculum_tags": ["science", "biology", "ecology"],
+    "text": "Ecosystems consist of living and non-living things interacting in a community. Habitats are natural homes of plants and animals."
+  },
+  {
+    "topic": "Chemical Reactions",
+    "grade": "7",
+    "curriculum_tags": ["science", "chemistry"],
+    "text": "A chemical reaction changes substances into new products. Observing reactions helps understand properties of matter."
+  },
+  {
+    "topic": "Introduction to Geometry",
+    "grade": "7",
+    "curriculum_tags": ["math", "geometry"],
+    "text": "Geometry studies shapes, sizes, and properties of figures. It includes understanding angles, triangles, and circles."
+  },
+  {
+    "topic": "Solar System",
+    "grade": "7",
+    "curriculum_tags": ["science", "astronomy"],
+    "text": "The Solar System consists of the Sun, planets, moons, asteroids, and comets. Studying it helps understand Earth's position and movement."
+  },
+  {
+    "topic": "Vocabulary Building",
+    "grade": "7",
+    "curriculum_tags": ["english", "vocabulary"],
+    "text": "Learning new words improves reading, writing, and communication skills. Use dictionaries and word maps to expand vocabulary."
+  }
+]

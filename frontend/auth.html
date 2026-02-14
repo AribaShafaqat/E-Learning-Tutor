@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login / Sign Up</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;       /* vertical center */
+  justify-content: center;   /* horizontal center */
+
+  background-image: url('/frontend/images/1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;        
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(165, 189, 218, 0.45);
+  z-index: -1;
+}
+
+
+  .auth-container {
+  width: 350px;
+  background: rgba(118, 169, 199, 0.911);
+; /* lower alpha = more transparent */
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 18px rgba(0,0,0,0.18);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+  backdrop-filter: blur(12px); /* increase blur for stronger frosted effect */
+}
+
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #49304e;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #101292;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.2s;
+    font-size: 0.95rem;
+    box-sizing: border-box; /* prevent overflow */
+    display: block;
+  }
+
+  input:focus {
+    border-color: #6f40ff;
+    box-shadow: 0 0 4px rgba(111, 64, 255, 0.5);
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #482aa3;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #150542;
+  }
+
+  p {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  a {
+    color: #971325;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Welcome to E-Learning Tutor</h2>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h3>Login</h3>
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPass" type="password" placeholder="Password" />
+      <button id="loginBtn">Login</button>
+      <p>Don't have an account? <a id="switchToSignup">Sign Up</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" style="display:none">
+      <h3>Create Account</h3>
+      <input id="signupEmail" type="email" placeholder="Email" />
+      <input id="signupPass" type="password" placeholder="Password" />
+      <button id="signupBtn">Sign Up</button>
+      <p>Already have an account? <a id="switchToLogin">Login</a></p>
+    </div>
+
+  </div>
+
+<!-- Firebase Auth (Modular v10) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCgrn97T6CXoeuOI0mkT2OdQRk4QMFL0so",
+  authDomain: "e-learning-tutor-dbed7.firebaseapp.com",
+  projectId: "e-learning-tutor-dbed7",
+  storageBucket: "e-learning-tutor-dbed7.firebasestorage.app",
+  messagingSenderId: "672873218146",
+  appId: "1:672873218146:web:97bdf0e1c424355292d13b"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  
+  onAuthStateChanged(auth, user => {
+   if (user) {
+    console.log("User logged in:", user.email);
+  }
+});
+// Switch forms
+  document.getElementById("switchToSignup").onclick = () => {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+  };
+  document.getElementById("switchToLogin").onclick = () => {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+  };
+
+  // Signup
+  document.getElementById("signupBtn").onclick = async () => {
+    const email = document.getElementById("signupEmail").value;
+    const pass = document.getElementById("signupPass").value;
+    try {
+      await createUserWithEmailAndPassword(auth, email, pass);
+      alert("Signup successful! Redirecting...");
+      window.location.href = "index.html";
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+
+  // Login
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = document.getElementById("loginEmail").value;
+    const pass = document.getElementById("loginPass").value;
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      alert("Login successful!");
+      window.location.href = "index.html";
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+</script>
+
+</body>
+</html>

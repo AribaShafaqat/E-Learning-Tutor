@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Firebase secret keys
+firebase_key.json
+backend/firebase_key.json
+serviceAccountKey.json
+
+# Node modules (if used later)
+node_modules/
+
+# OS files
+.DS_Store

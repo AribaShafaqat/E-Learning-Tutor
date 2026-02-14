@@ -1,0 +1,32 @@
+[
+  {
+    "topic": "Linear Equations",
+    "grade": "8",
+    "curriculum_tags": ["math", "algebra", "equations"],
+    "text": "Linear equations represent straight-line relationships between variables. Solving them is fundamental in algebra."
+  },
+  {
+    "topic": "Photosynthesis",
+    "grade": "8",
+    "curriculum_tags": ["science", "biology", "plants"],
+    "text": "Photosynthesis is the process by which plants make their own food using sunlight, water, and carbon dioxide."
+  },
+  {
+    "topic": "Sound and Light",
+    "grade": "8",
+    "curriculum_tags": ["science", "physics"],
+    "text": "Sound is produced by vibrations and travels in waves. Light travels in straight lines and can reflect, refract, or be absorbed."
+  },
+  {
+    "topic": "Probability",
+    "grade": "8",
+    "curriculum_tags": ["math", "probability", "statistics"],
+    "text": "Probability measures how likely an event is to occur. It is used in predicting outcomes in experiments and real life."
+  },
+  {
+    "topic": "Writing Skills",
+    "grade": "8",
+    "curriculum_tags": ["english", "writing"],
+    "text": "Effective writing requires clarity, structure, and proper grammar. Practice essays, summaries, and letters to improve skills."
+  }
+]
