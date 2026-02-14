@@ -1,4 +1,5 @@
 // app.js (module)
+import { firebaseConfig } from "./firebaseConfig.js"; 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
   getAuth,
@@ -20,18 +21,20 @@ import {
 const API_BASE = "http://localhost:5000/api"; // update if backend runs elsewhere
 
 // ---------- Firebase client setup ----------
-const firebaseConfig = {
-  apiKey: "AIzaSyCgrn97T6CXoeuOI0mkT2OdQRk4QMFL0so",
-  authDomain: "e-learning-tutor-dbed7.firebaseapp.com",
-  projectId: "e-learning-tutor-dbed7",
-  storageBucket: "e-learning-tutor-dbed7.firebasestorage.app",
-  messagingSenderId: "672873218146",
-  appId: "1:672873218146:web:97bdf0e1c424355292d13b"
-};
+// const firebaseConfig = {
+//   apiKey: "AIzaSyCgrn97T6CXoeuOI0mkT2OdQRk4QMFL0so",
+//   authDomain: "e-learning-tutor-dbed7.firebaseapp.com",
+//   projectId: "e-learning-tutor-dbed7",
+//   storageBucket: "e-learning-tutor-dbed7.firebasestorage.app",
+//   messagingSenderId: "672873218146",
+//   appId: "1:672873218146:web:97bdf0e1c424355292d13b"
+// };
 
 const fbApp = initializeApp(firebaseConfig);
 const auth = getAuth(fbApp);
 const db = getFirestore(fbApp);
+
+console.log("Firebase initialized:", fbApp.name);
 
 let currentUserUID = null;
 

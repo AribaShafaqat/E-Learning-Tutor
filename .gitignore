@@ -8,6 +8,7 @@ __pycache__/
 
 # Firebase secret keys
 firebase_key.json
+firebaseConfig.js
 backend/firebase_key.json
 serviceAccountKey.json
 
@@ -16,3 +17,4 @@ node_modules/
 
 # OS files
 .DS_Store
+
